@@ -1,0 +1,70 @@
+# EEE335 Assignment 2
+
+## 1. Round-robin schedulers normally maintain a list of all runnable processes, with each process occurring exactly once in the list. What would happen if a process occurred twice in the list? Can you think of any reason for allowing this?
+
+If a process occurs twice in the list, it will receive two time slices per cycle instead of one, effectively doubling its CPU priority compared to other processes
+
+This can be used to implement a simple priority system within a round-robin framework, giving "more important" or CPU-hungry processes a larger share of processing time without needing a complex priority scheduler.
+
+## 2. Five batch jobs A through E, arrive at a computer center at almost the same time. They have estimated running times of 10, 6, 2, 4, and 8 minutes. Their (externally determined) priorities are 3, 5, 2, 1, and 4, respectively, with 5 being the highest priority. For each of the following scheduling algorithms, determine the mean process turnaround time. Ignore process switching overhead.
+
+### a)  Round Robin (Fair Share)
+
+In a multiprogrammed system where all jobs get an equal share, they finish relative to their lengths. 
+
+All jobs finish at 10+6+2+4+8=30 minutes.
+
+**Turnaround**: A=30, B=30, C=30, D=30, E=30.
+
+**Mean**: 30 minutes.
+
+### b) Priority Scheduling
+
+**Run order**: B (6), E (8), A (10), C (2), D (4).
+
+**Finish times**: B:6, E:14, A:24, C:26, D:30.
+
+**Mean**: (6+14+24+26+30)/5=20 minutes.
+
+### c) FCFS
+
+**Order**: A,B,C,D,E
+
+**Finish times**: A:10, B:16, C:18, D:22, E:30.
+
+**Mean**: (10+16+18+22+30)/5=19.2 minutes.
+
+### d) Shortest Job First
+
+**Run order**: C (2), D (4), B (6), E (8), A (10).
+
+**Finish times**: C:2, D:6, B:12, E:20, A:30.
+
+**Mean**: (2+6+12+20+30)/5=14 minutes.
+
+## 3. Explain how time quantum value and context switching time affect each other, in a round-robin scheduling algorithm
+
+lorem ipsum
+
+## 4. Consider a real-time system with two voice calls of periodicity 5 msec each with CPU time per call of 1 msec, and one video stream of periodicity 33 ms with CPU time per call of 11 msec. Is this system schedulable? Show your work
+
+lorem ipsum
+
+## 5. Consider the resource graph below. Suppose that C requested S instead of requesting R.Would this lead to deadlock? Suppose that it requested both S and R.
+
+![Q5 Image](./Q5.png)
+
+lorem ipsum
+
+## 6. Consider the following state of a system with four processes, P1, P2, P3, and P4, and five types of resources, RS1, RS2, RS3, RS4, and RS5:
+
+![Q6 Image](./Q6.png)
+
+### Using the multi-resource deadlock detection algorithm described in class, show that there is a deadlock in the system. Identify the processes that are deadlocked.
+
+
+lorem ipsum
+
+## 7. Explain the differences between deadlock, livelock, and starvation
+
+lorem ipsum
