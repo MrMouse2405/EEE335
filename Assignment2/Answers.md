@@ -44,11 +44,30 @@ All jobs finish at 10+6+2+4+8=30 minutes.
 
 ## 3. Explain how time quantum value and context switching time affect each other, in a round-robin scheduling algorithm
 
-lorem ipsum
+The **time quantum** and **context switching** time are inversely related in terms of efficiency:
+
+- A very small quantum increases the overhead because the system spends a higher percentage of its time performing context switches rather than useful work.
+
+- A very large quantum reduces switching overhead but makes the system less responsive (it starts to behave like FCFS).
 
 ## 4. Consider a real-time system with two voice calls of periodicity 5 msec each with CPU time per call of 1 msec, and one video stream of periodicity 33 ms with CPU time per call of 11 msec. Is this system schedulable? Show your work
 
-lorem ipsum
+To determine if the system is schedulable, calculate the CPU utilization (U):
+
+U = ∑ (Ti / ​Ci)​​
+
+#### Voice calls (2): 
+2 × (1 ms / 5 ms​) = 0.4
+
+#### Video stream (1): 
+1 x (11 ms / 33 ms) = 0.333...
+
+#### Total Utilization: 
+0.4 + 0.333 = 0.733 (or 73.3%).
+
+#### Result
+
+Since U ≤ 1, the system is schedulable.
 
 ## 5. Consider the resource graph below. Suppose that C requested S instead of requesting R.Would this lead to deadlock? Suppose that it requested both S and R.
 
