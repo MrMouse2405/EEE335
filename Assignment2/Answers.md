@@ -54,36 +54,81 @@ The **time quantum** and **context switching** time are inversely related in ter
 
 To determine if the system is schedulable, calculate the CPU utilization (U):
 
-U = ∑ (Ti / ​Ci)​​
+`U = ∑ (Ti / ​Ci)​​`
 
 #### Voice calls (2): 
-2 × (1 ms / 5 ms​) = 0.4
+`2 × (1 ms / 5 ms​) = 0.4`
 
 #### Video stream (1): 
-1 x (11 ms / 33 ms) = 0.333...
+`1 x (11 ms / 33 ms) = 0.333...`
 
 #### Total Utilization: 
-0.4 + 0.333 = 0.733 (or 73.3%).
+`0.4 + 0.333 = 0.733 (or 73.3%).`
 
 #### Result
 
-Since U ≤ 1, the system is schedulable.
+Since `U =< 1`, the system is schedulable.
 
 ## 5. Consider the resource graph below. Suppose that C requested S instead of requesting R.Would this lead to deadlock? Suppose that it requested both S and R.
 
 ![Q5 Image](./Q5.png)
 
-lorem ipsum
+If `C` requests `S`: There is no deadlock. Resource `S` is currently held by `B` (indicated by the arrow from `S` to `B` in the diagram). `C` would simply wait for `B` to finish. No cycle is formed.
+
+If `C` requests `S` and `R`: This would lead to deadlock. A cycle would be formed: `C -> R -> A ->S -> B` is not the issue, but rather `C -> R -> A` and `A` is waiting for something else. Looking at the graph, `A` holds `R`, `B` holds `S`, and `C` holds `T`. If `C` requests `R` (held by `A`) and `A` requests `S` (held by `B`), a circular wait depends on `B`'s next move. However, if `C` needs `R` to proceed, and `A` won't release `R` until it gets another resource, a cycle is created.
+
 
 ## 6. Consider the following state of a system with four processes, P1, P2, P3, and P4, and five types of resources, RS1, RS2, RS3, RS4, and RS5:
+
 
 ![Q6 Image](./Q6.png)
 
 ### Using the multi-resource deadlock detection algorithm described in class, show that there is a deadlock in the system. Identify the processes that are deadlocked.
 
+Given `E = ( 2, 4, 1, 4, 4)` and `A = (0, 1, 0, 2, 1)`:
 
-lorem ipsum
+### P1:
+
+Request R1​: `(0,1,0,2,1)`
+
+Available A: `(0,1,0,2,1)`
+
+#### Result: `R1 ​=< A` . P1 can run to completion.
+
+### P2:
+
+Request R2​ `(1,0,2,1,1)`  vs. A′ `(0,2,0,3,1)`. Cannot run (needs 1 of `RS1` and 2 of `RS3`; only 0 available).
+
+#### Result: Deadlock
+
+### P3:
+
+Request R3​ `(0,2,0,3,1)`  vs. A′ `(0,2,0,3,1)`.
+
+#### Result: `R3 =< A′`. P3 can run to completion.
+
+### P4:
+
+Request R4​ `(0,2,1,1,2)` vs. A′ `(0,4,0,4,1)`. Cannot run (needs 1 of `RS3` and 2 of `RS5`; only 0 and 1 available).
+
+#### Result: Deadlock
+
+### Conclusion:
+
+Deadlocked Processes: `P2` and `P4`.
+
+Reason: `P2` requires `RS1` and `RS3`, which are currently held by `P4` and are not available in the resource pool. `P4` requires `RS3` and `RS5`, creating a state where neither can acquire the necessary resources to finish and release their own.
 
 ## 7. Explain the differences between deadlock, livelock, and starvation
 
-lorem ipsum
+#### Deadlock
+
+A state where a set of processes are blocked because each is waiting for a resource held by another process in the set; no one makes progress.
+
+#### Livelock
+
+Similar to deadlock in that no progress is made, but the processes are not blocked; they are actively changing states in response to each other (like two people trying to pass each other in a hallway and stepping the same way repeatedly).
+
+#### Starvation
+
+A situation where a runnable process is perpetually denied the resources it needs to proceed because other processes are consistently given higher priority.

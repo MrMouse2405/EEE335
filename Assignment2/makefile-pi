@@ -1,0 +1,24 @@
+# Variables
+CC = mpicc
+CFLAGS = -Wall
+LIBS = -lm
+TARGET = mpi_pi
+SRC = q8.c
+NUM_PROCS = 4
+
+# Default target
+all: $(TARGET)
+
+$(TARGET): $(SRC)
+	$(CC) $(CFLAGS) -o $(TARGET) $(SRC) $(LIBS)
+
+# Run the program
+run: $(TARGET)
+	mpirun -n $(NUM_PROCS) ./$(TARGET)
+
+# Use if you have fewer than 4 cores
+run-oversubscribe: $(TARGET)
+	mpirun --oversubscribe -n $(NUM_PROCS) ./$(TARGET) [cite: 112]
+
+clean:
+	rm -f $(TARGET)

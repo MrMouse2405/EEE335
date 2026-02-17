@@ -1,0 +1,21 @@
+# Variables
+CC = mpicc
+CFLAGS = -Wall
+TARGET = mpi_barrier
+SRC = q9.c
+NUM_PROCS = 10
+
+all: $(TARGET)
+
+$(TARGET): $(SRC)
+	$(CC) $(CFLAGS) -o $(TARGET) $(SRC)
+
+run: $(TARGET)
+	mpirun -n $(NUM_PROCS) ./$(TARGET)
+
+# Use if running on a machine with fewer than 10 physical cores
+run-oversubscribe: $(TARGET)
+	mpirun --oversubscribe -n $(NUM_PROCS) ./$(TARGET)
+
+clean:
+	rm -f $(TARGET)
