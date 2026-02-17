@@ -1,12 +1,14 @@
-/*
+/**
    EEE335 Assignment 2
    OCdt Syed, 30774
+
    Q9: Barrier synchronization implemented via MPI_Send/MPI_Recv
-*/
+
+ */
 #include <stdio.h>
 #include <stdlib.h>
-#include <mpi.h>
 #include <sys/time.h>
+#include <mpi.h>
 
 int main(int argc, char *argv[])
 {

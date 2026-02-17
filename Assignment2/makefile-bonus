@@ -1,0 +1,18 @@
+# Variables
+CC = mpicc
+CFLAGS = -Wall
+LIBS = -lm
+TARGET = mpi_bonus
+SRC = q10bonus.c
+NUM_PROCS = 4
+
+all: $(TARGET)
+
+$(TARGET): $(SRC)
+	$(CC) $(CFLAGS) -o $(TARGET) $(SRC) $(LIBS)
+
+run: $(TARGET)
+	mpirun -n $(NUM_PROCS) ./$(TARGET)
+
+clean:
+	rm -f $(TARGET)

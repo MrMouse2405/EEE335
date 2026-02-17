@@ -1,0 +1,17 @@
+# Variables
+CC = mpicc
+CFLAGS = -Wall
+TARGET = mpi_avg
+SRC = q10.c
+NUM_PROCS = 4
+
+all: $(TARGET)
+
+$(TARGET): $(SRC)
+	$(CC) $(CFLAGS) -o $(TARGET) $(SRC)
+
+run: $(TARGET)
+	mpirun -n $(NUM_PROCS) ./$(TARGET)
+
+clean:
+	rm -f $(TARGET)

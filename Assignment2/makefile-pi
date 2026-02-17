@@ -18,7 +18,7 @@ run: $(TARGET)
 
 # Use if you have fewer than 4 cores
 run-oversubscribe: $(TARGET)
-	mpirun --oversubscribe -n $(NUM_PROCS) ./$(TARGET) [cite: 112]
+	mpirun --oversubscribe -n $(NUM_PROCS) ./$(TARGET)
 
 clean:
 	rm -f $(TARGET)

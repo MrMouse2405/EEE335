@@ -20,6 +20,13 @@ pi:
 barrier:
 	$(MAKE) -f makefile-barrier $(filter-out barrier,$(MAKECMDGOALS))
 
+# New Avg logic
+avg:
+	$(MAKE) -f makefile-avg $(filter-out avg,$(MAKECMDGOALS))
+
+bonus:
+	$(MAKE) -f makefile-bonus $(filter-out bonus,$(MAKECMDGOALS))
+
 # This allows you to pass arguments like 'make pi run' or 'make pi clean'
 # It looks for the word 'pi' followed by another word (the sub-target)
 %:
